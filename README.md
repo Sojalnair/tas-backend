@@ -1,70 +1,143 @@
-# Getting Started with Create React App
+# Technician Appointment System - Backend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Backend API for managing technician service appointments built with Express.js and SQLite.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- RESTful API endpoints for CRUD operations
+- SQLite database with automatic initialization
+- Input validation and error handling
+- CORS enabled for frontend integration
+- Date validation (no past dates allowed)
+- Service charge validation (non-negative values)
 
-### `npm start`
+## Technology Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Node.js
+- Express.js
+- SQLite3
+- CORS
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Database Schema
 
-### `npm test`
+**Technician_Appointment Table:**
+- `appointment_id` - Primary Key (Auto-increment)
+- `technician_name` - Technician's name
+- `customer_name` - Customer's name
+- `service_type` - Type of service
+- `appointment_date` - Date of appointment
+- `appointment_time` - Time of appointment
+- `location` - Service location
+- `issue_description` - Issue details (optional)
+- `status` - Appointment status (Scheduled/In Progress/Completed/Cancelled)
+- `service_charge` - Service charge amount
+- `created_at` - Creation timestamp
+- `updated_at` - Last update timestamp
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Installation
 
-### `npm run build`
+1. Clone the repository:
+```bash
+git clone <your-backend-repo-url>
+cd tas-backend
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+2. Install dependencies:
+```bash
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+3. Start the server:
+```bash
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+For development with auto-reload:
+```bash
+npm run dev
+```
 
-### `npm run eject`
+The server will run on `http://localhost:5000`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## API Endpoints
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Get All Appointments
+```
+GET /api/appointments
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Get Single Appointment
+```
+GET /api/appointments/:id
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Create Appointment
+```
+POST /api/appointments
+Content-Type: application/json
 
-## Learn More
+{
+  "technician_name": "John Doe",
+  "customer_name": "Jane Smith",
+  "service_type": "AC Repair",
+  "appointment_date": "2025-01-15",
+  "appointment_time": "10:00",
+  "location": "123 Main St",
+  "issue_description": "AC not cooling",
+  "status": "Scheduled",
+  "service_charge": 150.00
+}
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Update Appointment
+```
+PUT /api/appointments/:id
+Content-Type: application/json
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+{
+  "technician_name": "John Doe",
+  "customer_name": "Jane Smith",
+  "service_type": "AC Repair",
+  "appointment_date": "2025-01-15",
+  "appointment_time": "10:00",
+  "location": "123 Main St",
+  "issue_description": "AC not cooling",
+  "status": "Completed",
+  "service_charge": 150.00
+}
+```
 
-### Code Splitting
+### Delete Appointment
+```
+DELETE /api/appointments/:id
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Validation Rules
 
-### Analyzing the Bundle Size
+- All fields except `issue_description` are required
+- `appointment_date` must not be in the past
+- `service_charge` must be non-negative
+- `status` must be one of: Scheduled, In Progress, Completed, Cancelled
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Project Structure
 
-### Making a Progressive Web App
+```
+tas-backend/
+├── server.js              # Main server file
+├── package.json           # Dependencies
+├── .gitignore            # Git ignore rules
+└── README.md             # Documentation
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Environment Variables
 
-### Advanced Configuration
+You can optionally set the PORT:
+```
+PORT=5000
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## Notes
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- SQLite database file (`technician_appointments.db`) will be created automatically
+- Database file is gitignored and should not be committed
+- CORS is enabled for all origins (adjust for production)
